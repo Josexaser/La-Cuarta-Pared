@@ -1,7 +1,7 @@
 # CineRadar
 
 **Descripción**  
-CineRadar es una aplicación para explorar películas y series usando la API de TMDb.  
+La Cuarta Pared es una aplicación para explorar películas y series usando la API de TMDb.  
 Permite búsqueda, detalle, valoraciones, favoritos, usuario, etc.
 
 **Tecnologías**  
