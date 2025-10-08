@@ -1,4 +1,4 @@
-# LaCuartaPared
+# La Cuarta Pared
 
 **Descripción**  
 La Cuarta Pared es una aplicación para explorar películas y series usando la API de TMDb.  
