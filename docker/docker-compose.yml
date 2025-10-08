@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: cine_db
+    environment:
+      POSTGRES_USER: cine
+      POSTGRES_PASSWORD: cinepass
+      POSTGRES_DB: la_cuarta_pared
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cine -d la_cuarta_pared"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  adminer:
+    image: adminer
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  api:
+    build:
+      context: ../apps/api
+    environment:
+      DATABASE_URL: "postgresql://cine:cinepass@db:5432/la_cuarta_pared"
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:
